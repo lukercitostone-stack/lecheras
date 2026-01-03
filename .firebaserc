@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "lecheras-e4597"
+  },
+  "targets": {
+    "lecheras-e4597": {
+      "hosting": {
+        "default": [
+          "lecheras-e4597"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

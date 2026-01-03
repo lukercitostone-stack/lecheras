@@ -1,0 +1,67 @@
+.media-item {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgb(255, 0, 0);
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transición suave para los efectos */
+  cursor: pointer; /* Indica que es interactuable */
+  position: relative; /* Para el posible overlay */
+}
+
+.media-item:hover {
+  transform: translateY(-8px); /* Se eleva un poco */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* Sombra más grande */
+}
+
+.media-thumbnail {
+  width: 100%;
+  height: 200px; /* Altura fija para las miniaturas */
+  object-fit: cover; /* Las imágenes y videos cubrirán el área sin distorsionarse */
+  display: block;
+}
+
+.media-item iframe.media-thumbnail {
+  width: 100%;
+  height: 200px;
+}
+
+.media-title {
+  padding: 15px 10px;
+  margin: 0;
+  font-size: 1.1em;
+  color: #343a40;
+  white-space: nowrap; /* Evita que el texto se rompa en varias líneas */
+  overflow: hidden; /* Oculta el texto que se desborda */
+  text-overflow: ellipsis; /* Añade puntos suspensivos si el texto es muy largo */
+}
+.media-item {
+  position: relative;
+}
+
+.whatsapp-button {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 8px 12px;
+  background-color: #25d366;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.whatsapp-button:hover {
+  background-color: #1ebe5d;
+}
+.media-item {
+  position: relative;
+}
+
+.media-item .whatsapp-button {
+  position: absolute;
+  bottom: 50px;
+  right: 10px;
+  z-index: 20;
+}

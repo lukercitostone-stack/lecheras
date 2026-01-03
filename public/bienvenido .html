@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mi Web - Fotos y Contenido</title>
+    <!-- Tus propios estilos para esta página irían aquí o en un archivo CSS enlazado -->
+    <style>
+      /* Estilos mínimos para que el contenido sea visible y el botón de cerrar sesión */
+      .content-area {
+        max-width: 960px;
+        margin: 20px auto; /* Centrar y dar un poco de margen */
+        padding: 20px;
+        background-color: white; /* Fondo blanco para el contenido */
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        text-align: center;
+        font-family: Arial, sans-serif;
+        color: #333; /* Color de texto predeterminado */
+      }
+      h1 {
+        color: #00796b;
+      }
+      button {
+        padding: 10px 20px;
+        margin-top: 20px;
+        font-size: 16px;
+        cursor: pointer;
+        background-color: #d32f2f;
+        color: white;
+        border: none;
+        border-radius: 5px;
+      }
+      button:hover {
+        background-color: #c62828;
+      }
+      #user-info {
+        margin-top: 15px;
+        font-style: italic;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+
+    <div class="content-area">
+      <h1>¡Bienvenido a tu Espacio Personal!</h1>
+      <p>Aquí verás tus fotos y todo tu contenido.</p>
+      <p id="user-info">Cargando información del usuario...</p>
+      <!-- Aquí es donde podrías cargar tu aplicación React o contenido adicional -->
+      <div id="root">
+          <h2>Contenido de tu web</h2>
+          <p>Imagina aquí tus fotos, videos, etc.</p>
+          <img src="https://via.placeholder.com/150/0000FF/FFFFFF?text=TuFoto" alt="Foto de ejemplo" style="margin: 10px;">
+          <img src="https://via.placeholder.com/150/FF0000/FFFFFF?text=TuFoto2" alt="Foto de ejemplo 2" style="margin: 10px;">
+      </div>
+      <button id="sign-out-button">Cerrar Sesión</button>
+    </div>
+
+
+    <!-- SDKs de Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+    <script>
+      console.log('--- bienvenido.html: Script de Firebase cargado ---');
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyDPrb51akdI9hL_o8Gb4urlFNN4wUylsQw",
+        authDomain: "lecheras-e4597.firebaseapp.com",
+        projectId: "lecheras-e4597",
+        storageBucket: "lecheras-e4597.firebasestorage.app",
+        messagingSenderId: "892056000828",
+        appId: "1:892056000828:web:8e70925bc5239b4a4ce639"
+      };
+
+      firebase.initializeApp(firebaseConfig);
+      console.log('bienvenido.html: Firebase inicializado.');
+
+      const auth = firebase.auth();
+      const userInfoElement = document.getElementById('user-info');
+      const signOutButton = document.getElementById('sign-out-button');
+      
+      auth.onAuthStateChanged(function(user) {
+        if (user) {
+          // Usuario conectado: mostrar información y permitir cerrar sesión
+          console.log('bienvenido.html: OBSERVADOR: Usuario conectado:', user.email);
+          userInfoElement.textContent = `Has iniciado sesión como: ${user.email}`;
+        } else {
+          // No hay usuario conectado: redirigir al login
+          console.log('bienvenido.html: OBSERVADOR: No hay usuario conectado. Redirigiendo a /');
+          if (window.location.pathname !== '/' && window.location.pathname !== '/index.html') {
+             window.location.assign('/'); // Redirige a la página principal (login)
+          }
+        }
+      });
+
+      signOutButton.addEventListener('click', () => {
+        auth.signOut().then(() => {
+          console.log('bienvenido.html: Usuario cerró sesión.');
+          // El onAuthStateChanged se encargará de la redirección a /
+        }).catch((error) => {
+          console.error('bienvenido.html: Error al cerrar sesión:', error);
+          alert('Error al cerrar sesión: ' + error.message);
+        });
+      });
+    </script>
+  </body>
+</html>

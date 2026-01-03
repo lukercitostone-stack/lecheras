@@ -1,0 +1,79 @@
+ .lightbox-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.8); /* Fondo semi-transparente oscuro */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000; /* Asegura que esté por encima de todo */
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 90%;
+      max-height: 90%;
+      display: flex; /* Para alinear la imagen y los botones */
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 2em;
+      cursor: pointer;
+      z-index: 1010; /* Por encima de la imagen */
+    }
+
+    .lightbox-image {
+      max-width: 70%;
+      max-height: 70%;
+      object-fit: contain; /* La imagen se ajusta sin cortarse */
+      border-radius: 5px;
+    }
+
+    .lightbox-nav-left, .lightbox-nav-right {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: white;
+      font-size: 2.5em;
+      padding: 10px;
+      cursor: pointer;
+      user-select: none; /* Evita selección de texto al hacer clic */
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1005;
+      border-radius: 50%; /* Botones circulares */
+      transition: background-color 0.2s ease;
+    }
+
+    .lightbox-nav-left {
+      left: -50px; /* Posición fuera del contenido de la imagen */
+    }
+
+    .lightbox-nav-right {
+      right: -50px; /* Posición fuera del contenido de la imagen */
+    }
+
+    .lightbox-nav-left:hover, .lightbox-nav-right:hover {
+        background-color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Media queries para botones de navegación en pantallas pequeñas */
+    @media (max-width: 768px) {
+      .lightbox-nav-left, .lightbox-nav-right {
+        font-size: 2em;
+        padding: 5px;
+        left: 5px; /* Más cerca del borde en móviles */
+        right: 5px;
+      }
+    }
+    

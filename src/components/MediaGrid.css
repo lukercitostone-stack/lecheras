@@ -1,0 +1,111 @@
+/* --------------------------- */
+/* Ajustes globales */
+* {
+  box-sizing: border-box; /* Evita desbordes de ancho */
+  margin: 0;
+  padding: 0;
+}
+
+body, html, #root, .App {
+  width: 100%;
+  overflow-x: hidden; /* Elimina scroll horizontal */
+  font-family: Arial, sans-serif;
+  background-color: #121212; /* Ajusta según tu web */
+}
+
+/* Main ocupa todo el ancho */
+main {
+  width: 100%;
+}
+
+/* Contenedor general opcional */
+.mi-contenedor-general {
+  width: 90%;
+  margin: 0 auto;
+  max-width: 1200px;
+}
+
+@media (max-width: 480px) {
+  .mi-contenedor-general {
+    width: 100%;
+    padding: 0 10px;
+  }
+}
+
+/* --------------------------- */
+/* Contenedor principal de la galería */
+.media-grid-container {
+  padding: 20px 0; /* Espacio arriba y abajo */
+  text-align: center;
+}
+
+.media-grid-container h2 {
+  color: #fcfcfc;
+  margin-bottom: 30px;
+  font-size: 2em;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* --------------------------- */
+/* Grid principal */
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  width: 100%;        /* Ocupa todo el ancho disponible */
+  max-width: 1200px;  /* Limita ancho en desktop */
+  margin: 0 auto;     /* Centra el grid */
+  padding: 0 10px;    /* Evita que toque los bordes */
+  place-items: center; /* Centra cada item en su celda */
+}
+
+/* --------------------------- */
+/* Items individuales (imágenes y videos) */
+.media-grid img,
+.media-grid iframe {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* --------------------------- */
+/* Media queries: Tablets */
+@media (max-width: 768px) {
+  .media-grid-container h2 {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+  }
+  .media-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    padding: 0 10px;
+  }
+  body {
+    font-size: 15px;
+  }
+}
+
+/* Media queries: Móviles pequeños */
+@media (max-width: 480px) {
+  .media-grid-container h2 {
+    font-size: 1.5em;
+    margin-bottom: 15px;
+  }
+  .media-grid {
+    grid-template-columns: 1fr; /* Una sola columna */
+    gap: 10px;
+    padding: 0 10px;
+  }
+  .media-grid img,
+  .media-grid iframe {
+    border-radius: 5px;
+  }
+  body {
+    font-size: 14px;
+  }
+}

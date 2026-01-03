@@ -1,0 +1,53 @@
+.header-content {
+      max-width: 1200px; /* Asegura que el contenido no se extienda demasiado */
+      margin: 0 auto;
+      display: flex; /* Para alinear el logo y el título */
+      justify-content: center; /* Centra el logo y el título */
+      align-items: center; /* Alinea verticalmente */
+      position: relative;
+      
+    }
+
+    
+    .header-logo {
+      height: 70px; /* Ya lo tienes, ajústalo si es necesario */
+      /* --- AÑADE / MODIFICA ESTAS PROPIEDADES --- */
+      position: absolute;
+      left: 50%;
+      transform: translateX(-210%) translateY(5%); /* Sube el logo 50% de su propia altura y lo centra */
+      top: 0; /* Lo posiciona en la parte superior de su contenedor padre (.title-wrapper) */
+      z-index: 10; /* Asegura que el logo esté por encima del título */
+      /* --- FIN DE MODIFICACIONES --- */
+    }
+    
+
+    /* Puedes añadir más estilos para el logo si lo necesitas */
+    .header-title {
+      margin: 0;
+      font-size: 2.2em;
+      letter-spacing: 1px;
+      color: #ffffff; /* Color del texto del título */
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      background-color: oklch(62.793% 0.25768 29.223); /* Fondo negro semi-transparente */
+      padding: 10px 800px; /* Espacio alrededor del texto */
+      border-radius: 5px; /* Bordes ligeramente redondeados */
+      display: inline-block; /* Para que el fondo solo ocupe lo que necesita */
+      padding-top: 20px;
+    }
+     /* --- NUEVA REGLA PARA EL CONTENEDOR DEL LOGO Y TÍTULO --- */
+    .title-wrapper {
+      position: relative;
+      display: inline-block; /* Importante para que el position relative funcione correctamente */
+      padding: 0 10px; /* Ajusta este padding si el logo se come parte del texto */
+    }
+    .header-logo-extra {
+  height:100px; /* Ya lo tienes, ajústalo si es necesario */
+      /* --- AÑADE / MODIFICA ESTAS PROPIEDADES --- */
+      position: absolute;
+      left: 50%;
+      transform: translateX(70%) translateY(-10%); /* Sube el logo 50% de su propia altura y lo centra */
+      top: 0; /* Lo posiciona en la parte superior de su contenedor padre (.title-wrapper) */
+      z-index: 10; /* Asegura que el logo esté por encima del título */
+      /* --- FIN DE MODIFICACIONES --- */
+}

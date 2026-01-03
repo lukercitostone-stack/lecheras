@@ -1,0 +1,25 @@
+/* Importar una fuente de Google Fonts (ej. Montserrat) */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+
+body {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif; /* Usa la nueva fuente */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #000000; /* Un fondo muy claro */
+  color: #ffffff; /* Color de texto por defecto */
+}
+
+.App {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
